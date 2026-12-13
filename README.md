@@ -8,9 +8,19 @@
 
 Weamba combines long-range context with local detail to remove haze and raindrops from remote sensing images.
 
+![Weamba architecture with parallel global and local branches](architecture.png)
+
+*Figure 2. Weamba architecture. Each local-enhanced state space module combines global context with local channel modulation.*
+
 - **[Multi-Router Scanning Block](mrsb.py)** scans patches along Z-shaped, serpentine S and diagonal W routes, then restores their spatial order before fusion.
 - **[Local Feature Modulation Block](lfmb.py)** uses pooled features to weight channels and preserve fine textures.
 - **[Local-Enhanced State Space Module](weamba.py)** combines both branches in parallel with a residual connection.
+
+![Z-shaped, serpentine S and diagonal W patch sequences](routes.png)
+
+*Figure 3. Three routes through the same patch grid. R1 reads rows in order, R2 reverses alternate rows, and R3 follows diagonals.*
+
+Figures 2 and 3 cropped from [Wu, He and Chen (2025)](https://doi.org/10.3390/rs17030458), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 This module-only reference implementation follows Section 3.3. It shares a Mamba layer across routes and averages the aligned outputs.
 
@@ -52,3 +62,4 @@ Train end to end on paired degraded and clean images. The paper uses 128 × 128 
   doi = {10.3390/rs17030458}
 }
 ~~~
+
