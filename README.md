@@ -22,7 +22,7 @@ Weamba combines long-range context with local detail to remove haze and raindrop
 
 
 
-This module-only reference implementation follows Section 3.3. It shares a Mamba layer across routes and averages the aligned outputs.
+
 
 ## 🛠️ Getting Started
 
