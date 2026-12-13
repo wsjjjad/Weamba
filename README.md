@@ -20,7 +20,7 @@ Weamba combines long-range context with local detail to remove haze and raindrop
 
 *Figure 3. Three routes through the same patch grid. R1 reads rows in order, R2 reverses alternate rows, and R3 follows diagonals.*
 
-Figures 2 and 3 cropped from [Wu, He and Chen (2025)](https://doi.org/10.3390/rs17030458), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 
 This module-only reference implementation follows Section 3.3. It shares a Mamba layer across routes and averages the aligned outputs.
 
